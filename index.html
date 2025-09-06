@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thoriq AR - Personal Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      body {
+        background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+        color: white;
+        overflow-x: hidden;
+      }
+
+      /* Educational Background Animations */
+      .bg-animation {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: -1;
+      }
+
+      .floating-element {
+        position: absolute;
+        opacity: 0.1;
+        animation: float 20s infinite linear;
+      }
+
+      .floating-element:nth-child(odd) {
+        animation-direction: reverse;
+        opacity: 0.05;
+      }
+
+      @keyframes float {
+        0% {
+          transform: translateY(100vh) rotate(0deg);
+        }
+        100% {
+          transform: translateY(-100px) rotate(360deg);
+        }
+      }
+
+      .code-rain {
+        position: absolute;
+        color: #3b82f6;
+        font-family: 'Courier New', monospace;
+        font-size: 14px;
+        animation: codefall 15s infinite linear;
+        opacity: 0.3;
+      }
+
+      @keyframes codefall {
+        0% {
+          transform: translateY(-100px);
+          opacity: 0;
+        }
+        10% {
+          opacity: 0.3;
+        }
+        90% {
+          opacity: 0.3;
+        }
+        100% {
+          transform: translateY(100vh);
+          opacity: 0;
+        }
+      }
+
+      .math-formula {
+        position: absolute;
+        color: #10b981;
+        font-size: 18px;
+        animation: mathFloat 25s infinite linear;
+        opacity: 0.2;
+      }
+
+      @keyframes mathFloat {
+        0% {
+          transform: translateX(-100px) translateY(100vh) rotate(0deg);
+        }
+        100% {
+          transform: translateX(100vw) translateY(-100px) rotate(180deg);
+        }
+      }
+
+      /* Particle System */
+      .particle {
+        position: absolute;
+        background: #3b82f6;
+        border-radius: 50%;
+        animation: particle 30s infinite linear;
+        opacity: 0.4;
+      }
+
+      @keyframes particle {
+        0% {
+          transform: translateY(100vh) translateX(0);
+          opacity: 0;
+        }
+        10% {
+          opacity: 0.4;
+        }
+        90% {
+          opacity: 0.4;
+        }
+        100% {
+          transform: translateY(-100px) translateX(200px);
+          opacity: 0;
+        }
+      }
+
+      /* Existing styles */
+      profile {
+        width: 100px;
+        height: 100px;
+      }
+
+      button,
+      a.inline-block {
+        transition: all 0.3s ease-in-out;
+      }
+
+      button:hover,
+      a.inline-block:hover {
+        transform: scale(1.05);
+        box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      /* Enhanced card hover effects */
+      .project-card,
+      .cert-card {
+        transition: all 0.3s ease-in-out;
+        backdrop-filter: blur(10px);
+        background: rgba(31, 41, 55, 0.8);
+        border: 1px solid rgba(59, 130, 246, 0.2);
+      }
+
+      .project-card:hover,
+      .cert-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(59, 130, 246, 0.2);
+        border-color: rgba(59, 130, 246, 0.5);
+      }
+
+      /* Navigation enhancement */
+      nav {
+        backdrop-filter: blur(20px);
+        background: rgba(30, 58, 138, 0.9);
+        border-bottom: 1px solid rgba(59, 130, 246, 0.3);
+      }
+
+      /* Skills progress bar animation */
+      .skill-progress {
+        animation: progressFill 2s ease-in-out;
+      }
+
+      @keyframes progressFill {
+        0% {
+          width: 0%;
+        }
+        100% {
+          width: var(--progress-width);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Animated Background -->
+    <div class="bg-animation">
+      <!-- Floating Educational Elements -->
+      <div class="floating-element text-6xl" style="left: 10%; animation-delay: 0s">📚</div>
+      <div class="floating-element text-5xl" style="left: 20%; animation-delay: 3s">🎓</div>
+      <div class="floating-element text-4xl" style="left: 30%; animation-delay: 6s">💻</div>
+      <div class="floating-element text-6xl" style="left: 40%; animation-delay: 9s">📖</div>
+      <div class="floating-element text-5xl" style="left: 50%; animation-delay: 12s">🔬</div>
+      <div class="floating-element text-4xl" style="left: 60%; animation-delay: 15s">⚡</div>
+      <div class="floating-element text-6xl" style="left: 70%; animation-delay: 18s">🚀</div>
+      <div class="floating-element text-5xl" style="left: 80%; animation-delay: 21s">🎯</div>
+      <div class="floating-element text-4xl" style="left: 90%; animation-delay: 24s">💡</div>
+
+      <!-- Code Rain Effect -->
+      <div class="code-rain" style="left: 5%; animation-delay: 0s">&lt;html&gt;</div>
+      <div class="code-rain" style="left: 15%; animation-delay: 2s">function()</div>
+      <div class="code-rain" style="left: 25%; animation-delay: 4s">{code}</div>
+      <div class="code-rain" style="left: 35%; animation-delay: 6s">class App</div>
+      <div class="code-rain" style="left: 45%; animation-delay: 8s">const x =</div>
+      <div class="code-rain" style="left: 55%; animation-delay: 10s">return;</div>
+      <div class="code-rain" style="left: 65%; animation-delay: 12s">import</div>
+      <div class="code-rain" style="left: 75%; animation-delay: 14s">export</div>
+      <div class="code-rain" style="left: 85%; animation-delay: 16s">&lt;/div&gt;</div>
+      <div class="code-rain" style="left: 95%; animation-delay: 18s">console.log</div>
+
+      <!-- Math Formulas -->
+      <div class="math-formula" style="top: 20%; animation-delay: 0s">f(x) = x²</div>
+      <div class="math-formula" style="top: 40%; animation-delay: 5s">∑ n = ∞</div>
+      <div class="math-formula" style="top: 60%; animation-delay: 10s">∫ dx</div>
+      <div class="math-formula" style="top: 80%; animation-delay: 15s">π = 3.14</div>
+
+      <!-- Particles -->
+      <div class="particle" style="width: 4px; height: 4px; left: 10%; animation-delay: 0s"></div>
+      <div class="particle" style="width: 6px; height: 6px; left: 30%; animation-delay: 5s"></div>
+      <div class="particle" style="width: 3px; height: 3px; left: 50%; animation-delay: 10s"></div>
+      <div class="particle" style="width: 5px; height: 5px; left: 70%; animation-delay: 15s"></div>
+      <div class="particle" style="width: 4px; height: 4px; left: 90%; animation-delay: 20s"></div>
+    </div>
+
+    <nav class="flex justify-between items-center p-8 fixed top-0 right-0 left-0 z-50">
+      <h1 class="text-xl font-bold">Thoriq AR</h1>
+      <ul class="hidden md:flex space-x-6">
+        <li><a href="#profile" class="hover:text-blue-400 transition-colors">Profile</a></li>
+        <li><a href="#portfolio" class="hover:text-blue-400 transition-colors">Portfolio</a></li>
+        <li><a href="#skills" class="hover:text-blue-400 transition-colors">Skills</a></li>
+        <li><a href="#certification" class="hover:text-blue-400 transition-colors">Certification</a></li>
+        <li><a href="#contact" class="hover:text-blue-400 transition-colors">Contact</a></li>
+      </ul>
+      <button class="md:hidden text-xl" onclick="toggleMenu()">☰</button>
+    </nav>
+
+    <div id="mobile-menu" class="hidden md:hidden flex flex-col p-5 bg-gray-800 bg-opacity-95 backdrop-blur-lg fixed top-16 left-0 right-0 z-40">
+      <a href="#profile" class="py-2 hover:text-blue-400 transition-colors">Profile</a>
+      <a href="#portfolio" class="py-2 hover:text-blue-400 transition-colors">Portfolio</a>
+      <a href="#skills" class="py-2 hover:text-blue-400 transition-colors">Skills</a>
+      <a href="#certification" class="py-2 hover:text-blue-400 transition-colors">Certification</a>
+      <a href="#contact" class="py-2 hover:text-blue-400 transition-colors">Contact</a>
+    </div>
+
+    <section id="profile" class="p-10 m-20 text-center mt-32">
+      <img class="object-contain md:object-cover rounded-full mx-auto w-32 h-32 border-4 border-blue-500 shadow-lg" src="Thoriq (1).jpg" alt="Image Not Found" />
+      <h2 class="text-4xl font-bold mt-5 bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">Thoriq Azhar Raditya</h2>
+      <p class="text-gray-300 mt-4 font-semibold text-xl max-w-2xl mx-auto">I am a 10th grade student majoring in Software Engineering at SMK Informatika Pesat Bogor</p>
+      <div class="mt-6 flex justify-center space-x-4">
+        <span class="px-4 py-2 bg-blue-600 rounded-full text-sm">Software Engineering Student</span>
+        <span class="px-4 py-2 bg-green-600 rounded-full text-sm">Web Developer</span>
+      </div>
+    </section>
+
+    <section id="portfolio" class="p-12 m-20 text-center">
+      <h2 class="text-4xl font-bold mb-8 bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">Project's Portfolio</h2>
+      <div class="grid md:grid-cols-3 gap-6 mt-8">
+        <div class="project-card p-6 rounded-xl">
+          <img src="hasil (1).jpeg" alt="Tech Educa Project" class="rounded-lg w-full h-48 object-cover" />
+          <h3 class="text-xl mt-5 font-semibold">Project One</h3>
+          <p class="text-gray-300 mt-2 text-lg font-semibold">Web Company Profile Tech Educa</p>
+          <p class="text-blue-400 text-lg font-semibold">Visual Studio Code</p>
+        </div>
+        <div class="project-card p-6 rounded-xl">
+          <img src="Hasil2-2560x1440.jpg" alt="Wedding Invitation Project" class="rounded-lg w-full h-48 object-cover" />
+          <h3 class="text-xl mt-5 font-semibold">Project Two</h3>
+          <p class="text-gray-300 mt-2 text-lg font-semibold">Wedding Invitation</p>
+          <p class="text-blue-400 text-lg font-semibold">Visual Studio Code + Bootstrap</p>
+        </div>
+        <div class="project-card p-6 rounded-xl">
+          <img src="Figma-2560x1440.jpg" alt="Figma UI Project" class="rounded-lg w-full h-48 object-cover" />
+          <h3 class="text-xl mt-5 font-semibold">Project Three</h3>
+          <p class="text-gray-300 mt-2 text-lg font-semibold">UI Website Figma</p>
+          <p class="text-blue-400 text-lg font-semibold">Figma</p>
+        </div>
+        <div class="project-card p-6 rounded-xl">
+          <img src="Image_Not_Found-2560x1440.png" alt="Travel Landing Page" class="rounded-lg w-full h-48 object-cover" />
+          <h3 class="text-xl mt-5 font-semibold">Project Four</h3>
+          <p class="text-gray-300 mt-2 text-lg font-semibold">Hasil Sertikom (Travel Landing Page)</p>
+          <p class="text-blue-400 text-lg font-semibold">Visual Studio Code</p>
+        </div>
+        <div class="project-card p-6 rounded-xl">
+          <img src="Image_Not_Found-2560x1440.png" alt="Portfolio Trial" class="rounded-lg w-full h-48 object-cover" />
+          <h3 class="text-xl mt-5 font-semibold">Project Five</h3>
+          <p class="text-gray-300 mt-2 text-lg font-semibold">Web Portfolio's Trial</p>
+          <p class="text-blue-400 text-lg font-semibold">Visual Studio Code + Bootstrap</p>
+        </div>
+        <div class="project-card p-6 rounded-xl">
+          <img src="Image_Not_Found-2560x1440.png" alt="Company Profile" class="rounded-lg w-full h-48 object-cover" />
+          <h3 class="text-xl mt-5 font-semibold">Project Six</h3>
+          <p class="text-gray-300 mt-2 text-lg font-semibold">Web Company Profile's Trial</p>
+          <p class="text-blue-400 text-lg font-semibold">Wordpress + XAMPP Control Panel</p>
+        </div>
+      </div>
+      <a href="https://github.com/ThoriqAR1301" class="inline-block mt-8 px-8 py-4 bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white font-bold rounded-lg shadow-lg">View Other Projects</a>
+    </section>
+
+    <section id="skills" class="p-12 m-20 text-center">
+      <h2 class="text-4xl font-bold mb-8 bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">Skills</h2>
+      <div class="max-w-2xl mx-auto">
+        <div class="project-card p-8 rounded-xl">
+          <div class="space-y-6">
+            <div>
+              <p class="text-left mb-2 font-semibold">HTML</p>
+              <div class="w-full bg-gray-700 rounded-full h-6 mb-2">
+                <div class="skill-progress bg-gradient-to-r from-blue-500 to-blue-600 h-6 rounded-full" style="--progress-width: 90%; width: 90%"></div>
+              </div>
+              <p class="text-right text-blue-400 font-semibold">90%</p>
+            </div>
+            <div>
+              <p class="text-left mb-2 font-semibold">CSS</p>
+              <div class="w-full bg-gray-700 rounded-full h-6 mb-2">
+                <div class="skill-progress bg-gradient-to-r from-green-500 to-green-600 h-6 rounded-full" style="--progress-width: 85%; width: 85%"></div>
+              </div>
+              <p class="text-right text-green-400 font-semibold">85%</p>
+            </div>
+            <div>
+              <p class="text-left mb-2 font-semibold">JAVASCRIPT</p>
+              <div class="w-full bg-gray-700 rounded-full h-6 mb-2">
+                <div class="skill-progress bg-gradient-to-r from-yellow-500 to-yellow-600 h-6 rounded-full" style="--progress-width: 75%; width: 75%"></div>
+              </div>
+              <p class="text-right text-yellow-400 font-semibold">75%</p>
+            </div>
+            <div>
+              <p class="text-left mb-2 font-semibold">BOOTSTRAP</p>
+              <div class="w-full bg-gray-700 rounded-full h-6 mb-2">
+                <div class="skill-progress bg-gradient-to-r from-purple-500 to-purple-600 h-6 rounded-full" style="--progress-width: 85%; width: 85%"></div>
+              </div>
+              <p class="text-right text-purple-400 font-semibold">85%</p>
+            </div>
+            <div>
+              <p class="text-left mb-2 font-semibold">TAILWIND</p>
+              <div class="w-full bg-gray-700 rounded-full h-6 mb-2">
+                <div class="skill-progress bg-gradient-to-r from-cyan-500 to-cyan-600 h-6 rounded-full" style="--progress-width: 85%; width: 85%"></div>
+              </div>
+              <p class="text-right text-cyan-400 font-semibold">85%</p>
+            </div>
+            <div>
+              <p class="text-left mb-2 font-semibold">LARAVEL</p>
+              <div class="w-full bg-gray-700 rounded-full h-6 mb-2">
+                <div class="skill-progress bg-gradient-to-r from-red-500 to-red-600 h-6 rounded-full" style="--progress-width: 80%; width: 80%"></div>
+              </div>
+              <p class="text-right text-red-400 font-semibold">80%</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="certification" class="p-12 m-20 text-center">
+      <h2 class="text-4xl font-bold mb-8 bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">Certification</h2>
+      <div class="grid md:grid-cols-3 gap-6 mt-8">
+        <div class="cert-card p-6 rounded-xl">
+          <img src="Sertikom-2560x1440.png" alt="Sertikom Certificate" class="rounded-lg w-full h-48 object-cover" />
+          <h3 class="text-xl mt-5 font-semibold">First's Sertikom Certification</h3>
+          <p class="text-gray-300 mt-2 text-lg font-semibold">Certified by PT. Kreasi Media</p>
+          <p class="text-blue-400 text-lg font-semibold">Modified : Desember 2024</p>
+        </div>
+        <div class="cert-card p-6 rounded-xl">
+          <img src="Tahfidz-2560x1440.png" alt="Tahfidz Certificate" class="rounded-lg w-full h-48 object-cover" />
+          <h3 class="text-xl mt-5 font-semibold">Tahfidz Al-Qur'an Juz 30</h3>
+          <p class="text-gray-300 mt-2 text-lg font-semibold">Certified By SMK Pesat IT XPRO</p>
+          <p class="text-blue-400 text-lg font-semibold">Modified : March 2025</p>
+        </div>
+        <div class="cert-card p-6 rounded-xl">
+          <img src="Sertikom_2.jpeg" alt="Tahfidz Certificate" class="rounded-lg w-full h-48 object-cover" />
+          <h3 class="text-xl mt-5 font-semibold">Second's Sertikom Certification</h3>
+          <p class="text-gray-300 mt-2 text-lg font-semibold">Certified By SMK Pesat IT XPRO</p>
+          <p class="text-blue-400 text-lg font-semibold">Modified : June 2025</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="p-12 m-20 text-center">
+      <h2 class="text-4xl font-bold mb-8 bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">Contact Me</h2>
+      <form class="mt-8 max-w-xl mx-auto">
+        <div class="project-card p-8 rounded-xl">
+          <input type="text" placeholder="Full Name" class="w-full p-4 mb-4 bg-gray-700 rounded-lg border border-gray-600 focus:border-blue-500 focus:outline-none transition-colors" />
+          <input type="email" placeholder="Email Address" class="w-full p-4 mb-4 bg-gray-700 rounded-lg border border-gray-600 focus:border-blue-500 focus:outline-none transition-colors" />
+          <textarea placeholder="Your Message" rows="5" class="w-full p-4 mb-6 bg-gray-700 rounded-lg border border-gray-600 focus:border-blue-500 focus:outline-none transition-colors resize-none"></textarea>
+          <button class="w-full bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white font-bold px-6 py-4 rounded-lg shadow-lg transition-all">Send Message</button>
+        </div>
+      </form>
+    </section>
+
+    <footer class="p-8 bg-gray-900 bg-opacity-80 backdrop-blur-lg text-center border-t border-gray-700">
+      <p class="text-gray-400 font-semibold">&copy; 2025 My Personal Portfolio Website By Thoriq X RPL. All Rights Reserved</p>
+    </footer>
+
+    <script>
+      function toggleMenu() {
+        document.getElementById('mobile-menu').classList.toggle('hidden');
+      }
+
+      // Add scroll animations
+      window.addEventListener('scroll', () => {
+        const elements = document.querySelectorAll('.project-card, .cert-card');
+        elements.forEach((element) => {
+          const elementTop = element.getBoundingClientRect().top;
+          const elementVisible = 150;
+
+          if (elementTop < window.innerHeight - elementVisible) {
+            element.style.opacity = '1';
+            element.style.transform = 'translateY(0)';
+          }
+        });
+      });
+
+      // Initialize elements
+      document.addEventListener('DOMContentLoaded', () => {
+        const elements = document.querySelectorAll('.project-card, .cert-card');
+        elements.forEach((element) => {
+          element.style.opacity = '0';
+          element.style.transform = 'translateY(50px)';
+          element.style.transition = 'all 0.6s ease-out';
+        });
+      });
+    </script>
+  </body>
+</html>
